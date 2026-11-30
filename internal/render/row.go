@@ -119,8 +119,8 @@ func Less(isNumber, isDuration bool, id1, id2, v1, v2 string) bool {
 		v1, v2 = strings.Replace(v1, ",", "", -1), strings.Replace(v2, ",", "", -1)
 		less = sortorder.NaturalLess(v1, v2)
 	case isDuration:
-		d1, d2 := durationToSeconds(v1), durationToSeconds(v2)
-		less = d1 <= d2
+		d1, d2 := timeToSeconds(v1), timeToSeconds(v2)
+		less = d1 < d2
 	default:
 		less = sortorder.NaturalLess(v1, v2)
 	}
