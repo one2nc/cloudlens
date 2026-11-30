@@ -22,3 +22,6 @@ execs
 #logs
 *.log
 tmp
+
+# e2e harness output (snapshots, TUI logs)
+.e2e/

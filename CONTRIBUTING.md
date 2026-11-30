@@ -15,6 +15,22 @@ To get started with contributing to CloudLens, you should:
 7. Push your changes to your fork using `git push`.
 8. Open a pull request on the CloudLens repository.
 
+## Testing Changes Locally
+
+Unit tests: `AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null go test ./...`
+
+To see a change in the real TUI against fake AWS data, install Docker (with `docker-compose`), AWS CLI v2, `tmux` and `zip`, then run:
+
+```bash
+make e2e        # start LocalStack, seed cl-e2e-* fixtures, build, and smoke-test every AWS view
+make e2e-smoke  # after a change: rebuild and re-run the smoke test only
+make e2e-down   # remove the LocalStack container
+```
+
+`make e2e-smoke` runs cloudlens in a detached tmux session, opens each view and checks that the seeded resources are on screen. Each screen is saved as text in `.e2e/snapshots/`. To drive the TUI by hand or from a coding agent, use `scripts/e2e/tui.sh` (run it with no arguments for usage). To watch a run live, use `tmux -L cloudlens-e2e attach -r -t cloudlens`.
+
+To try things out interactively, run `make e2e-up`, then `./execs/cloudlens aws --localstack -r us-east-1`.
+
 ## Types of Contributions
 
 We welcome the following types of contributions to CloudLens:
