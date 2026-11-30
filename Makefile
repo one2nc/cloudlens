@@ -24,3 +24,25 @@ setup:
 
 setup-down:
 	docker ps -a --format "{{.ID}} {{.Names}}" | grep cloudlens| awk '{print $$1}'| xargs docker stop | xargs docker rm -v
+
+COMPOSE ?= docker-compose
+
+.PHONY: e2e e2e-up e2e-seed e2e-smoke e2e-down
+
+# Start LocalStack, wait until healthy, and seed the e2e fixtures.
+e2e-up:
+	$(COMPOSE) up -d --wait
+	./scripts/e2e/seed.sh
+
+e2e-seed:
+	./scripts/e2e/seed.sh
+
+# Build, then open every AWS view in a real TUI and assert the fixtures are on screen.
+e2e-smoke: build
+	./scripts/e2e/smoke.sh
+
+e2e: e2e-up e2e-smoke
+
+e2e-down:
+	./scripts/e2e/tui.sh stop
+	$(COMPOSE) down -v
