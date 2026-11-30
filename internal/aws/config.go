@@ -157,6 +157,9 @@ func GetLocalstackCfg(region string) (awsV2.Config, error) {
 		return awsV2.Endpoint{
 			URL:           GetLocastackEndpoint(),
 			SigningRegion: region,
+			// Without this the S3 client sends <bucket>.localhost, which LocalStack
+			// does not route to the bucket, so object listings come back empty.
+			HostnameImmutable: true,
 		}, nil
 	})
 

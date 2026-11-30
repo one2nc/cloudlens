@@ -1,5 +1,7 @@
 package render
 
+import "time"
+
 func runesToNum(rr []rune) int64 {
 	var r int64
 	var m int64 = 1
@@ -39,4 +41,12 @@ func durationToSeconds(duration string) int64 {
 	}
 
 	return n
+}
+
+func timeToSeconds(value string) int64 {
+	if timestamp, err := time.Parse(time.ANSIC, value); err == nil {
+		return timestamp.Unix()
+	}
+
+	return durationToSeconds(value)
 }
