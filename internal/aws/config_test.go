@@ -22,3 +22,15 @@ func TestGetLocalstackCfgFallsBackToStaticCredsWithNoRealCredsConfigured(t *test
 	assert.Equal(t, "test", got.AccessKeyID)
 	assert.Equal(t, "test", got.SecretAccessKey)
 }
+
+func TestGetLocalstackCfgKeepsHostnameImmutableSoS3UsesPathStyle(t *testing.T) {
+	t.Setenv("LOCALSTACK_PORT", "4566")
+
+	cfg, err := GetLocalstackCfg("us-east-1")
+	assert.Nil(t, err)
+
+	endpoint, err := cfg.EndpointResolver.ResolveEndpoint("s3", "us-east-1")
+	assert.Nil(t, err)
+
+	assert.True(t, endpoint.HostnameImmutable)
+}
